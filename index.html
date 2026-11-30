@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thierno Diallo — Architecte & Tech Lead Power Platform</title>
+<meta name="description" content="CV en ligne de Thierno Mohamadou Diame Diallo, Architecte & Tech Lead Microsoft Power Platform, certifié PL-600.">
+<!-- Aperçu LinkedIn (Open Graph) -->
+<meta property="og:title" content="Thierno Diallo — Architecte & Tech Lead Power Platform">
+<meta property="og:description" content="CV en ligne — Power Apps, Power Automate, Dataverse, gouvernance Power Platform. Certifié PL-600.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://naldodiallo.github.io/CV_Thierno_DIALLO/">
+<meta property="og:image" content="https://naldodiallo.github.io/CV_Thierno_DIALLO/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1530; --muted:#5d5873; --line:#e7e3f1; --bg:#f7f5fb; --card:#fff;
+    --violet:#742774; --violet2:#9b3f9b; --teal:#0f7b8a; --soft:#f3e9f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--violet);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  header{background:linear-gradient(135deg,#3a1240 0%,var(--violet) 55%,var(--teal) 130%);color:#fff;padding:56px 0 90px}
+  .hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+  .avatar{width:150px;height:150px;border-radius:50%;border:5px solid rgba(255,255,255,.85);
+    background:#fff center/cover no-repeat;display:grid;place-items:center;font-size:52px;font-weight:800;color:var(--violet);flex-shrink:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .hero h1{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .hero .role{font-size:18px;font-weight:500;opacity:.95;margin-top:6px}
+  .hero .pitch{max-width:560px;margin-top:14px;opacity:.9;font-size:15px}
+  .btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;border:0}
+  .btn.primary{background:#fff;color:var(--violet)} .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+
+  main{margin-top:-56px;padding-bottom:40px}
+  .card{background:var(--card);border-radius:18px;padding:28px 30px;margin-bottom:22px;box-shadow:0 4px 20px rgba(40,20,60,.06);border:1px solid var(--line)}
+  h2{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  h2 .ic{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:17px}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .contact div{font-size:14px} .contact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+
+  .timeline{position:relative;padding-left:26px}
+  .timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .item{position:relative;padding-bottom:26px} .item:last-child{padding-bottom:0}
+  .item:before{content:"";position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--violet)}
+  .item.current:before{background:var(--violet)}
+  .item .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .item h3{font-size:17px;font-weight:700}
+  .org{color:var(--violet);font-weight:600;font-size:15px}
+  .date{font-size:13px;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .item ul{list-style:none;margin-top:10px}
+  .item li{font-size:14.5px;color:#36304a;padding:3px 0 3px 24px;position:relative}
+  .item li:before{content:"▹";position:absolute;left:6px;color:var(--teal);font-weight:700}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13.5px;padding:6px 12px;border-radius:8px;background:var(--soft);color:var(--violet);font-weight:500}
+  .tag.t{background:#e3f3f5;color:var(--teal)}
+  .sub{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:18px 0 10px}
+  .sub:first-of-type{margin-top:0}
+  .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 30px}
+  .bar label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px}
+  .bar .track{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--teal))}
+
+  .cert{display:flex;gap:16px;align-items:center}
+  .badge{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
+  .cert h3{font-size:16px} .cert p{font-size:14px;color:var(--muted)}
+
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .hobby{background:var(--bg);border-radius:14px;padding:20px;text-align:center;border:1px solid var(--line)}
+  .hobby .e{font-size:34px} .hobby p{font-weight:600;margin-top:8px;font-size:14.5px}
+
+  footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 0 40px}
+
+  @media print{
+    body{background:#fff} header{padding:24px 0 30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    main{margin-top:12px} .btns,footer{display:none}
+    .card{box-shadow:none;break-inside:avoid;padding:16px 20px;margin-bottom:12px}
+    .bar .fill,.badge,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <!-- Pour ta photo : dépose photo.jpg dans le dépôt puis remplace la ligne ci-dessous par :
+         <div class="avatar" style="background-image:url('photo.jpg');color:transparent">TD</div> -->
+    <div class="avatar">TD</div>
+    <div>
+      <h1>Thierno Mohamadou Diame Diallo</h1>
+      <div class="role">Architecte & Tech Lead Microsoft Power Platform · Certifié PL-600</div>
+      <p class="pitch">J'aide les organisations à digitaliser leurs processus métier avec Power Apps, Power Automate et Dataverse : de l'architecture de la solution à la gouvernance de la plateforme, en passant par le pilotage technique des équipes.</p>
+      <div class="btns">
+        <button class="btn primary" onclick="window.print()">⬇ Télécharger mon CV (PDF)</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/naldodiallo" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2><span class="ic">📇</span>Contact</h2>
+    <div class="contact">
+      <div><b>Localisation</b>Nice, France</div>
+      <div><b>E-mail</b><a href="mailto:votre.email@exemple.com">votre.email@exemple.com</a></div>
+      <div><b>Téléphone</b>+33 6 00 00 00 00</div>
+      <div><b>Langues</b>Français · Anglais</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">💼</span>Expériences professionnelles</h2>
+    <div class="timeline">
+      <div class="item current">
+        <div class="top"><h3>Architecte & Tech Lead Power Platform</h3><span class="date">Juin 2025 — aujourd'hui</span></div>
+        <div class="org">CGI France · en mission chez GSF</div>
+        <ul>
+          <li>Architecture et pilotage technique du projet RH <b>e-Embauche</b> (digitalisation du processus d'embauche).</li>
+          <li>Conception de la solution de <b>dématérialisation des feuilles d'heures</b>.</li>
+          <li>Administration de la Power Platform : environnements, sécurité, stratégies DLP et gouvernance.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Consultant / Tech Lead Power Platform</h3><span class="date">Juin 2022 — Juin 2025</span></div>
+        <div class="org">Atos France</div>
+        <ul>
+          <li>Conception et développement d'applications Power Apps et de flux Power Automate pour des clients grands comptes.</li>
+          <li>Encadrement technique, revues de code et bonnes pratiques ALM.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Consultant Power Platform</h3><span class="date">Avant 2022</span></div>
+        <div class="org">Atos Sénégal</div>
+        <ul>
+          <li>Développement de solutions low-code sur Microsoft Power Platform.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">🎓</span>Formation</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="top"><h3>Master Informatique — Systèmes d'Informations Répartis</h3></div>
+        <div class="org">Université Cheikh Anta Diop (UCAD), Dakar</div>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Licence Informatique</h3></div>
+        <div class="org">Université Cheikh Anta Diop (UCAD), Dakar</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">🛠️</span>Compétences</h2>
+    <div class="sub">Professionnelles</div>
+    <div class="tags">
+      <span class="tag">Power Apps (Canvas & Model-driven)</span><span class="tag">Power Apps Code Apps</span>
+      <span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">Power Pages</span>
+      <span class="tag">Copilot Studio</span><span class="tag">ALM & pipelines</span><span class="tag">Gouvernance & CoE</span>
+      <span class="tag t">Architecture de solution</span><span class="tag t">Leadership technique</span>
+      <span class="tag t">SharePoint · Microsoft 365</span><span class="tag t">Azure</span>
+    </div>
+    <div class="sub">Personnelles</div>
+    <div class="bars">
+      <div class="bar"><label>Esprit d'équipe <span>95%</span></label><div class="track"><div class="fill" style="width:95%"></div></div></div>
+      <div class="bar"><label>Rigueur <span>90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div>
+      <div class="bar"><label>Pédagogie <span>90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div>
+      <div class="bar"><label>Adaptabilité <span>95%</span></label><div class="track"><div class="fill" style="width:95%"></div></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">🏅</span>Certifications</h2>
+    <div class="cert">
+      <div class="badge">PL-600</div>
+      <div>
+        <h3>Microsoft Certified: Power Platform Solution Architect Expert</h3>
+        <p>Microsoft — conception de solutions Power Platform de bout en bout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">⭐</span>Centres d'intérêt</h2>
+    <div class="grid4">
+      <div class="hobby"><div class="e">⚽</div><p>Football</p></div>
+      <div class="hobby"><div class="e">🥊</div><p>Boxe thaï</p></div>
+      <div class="hobby"><div class="e">🏃🏾</div><p>Course à pied</p></div>
+      <div class="hobby"><div class="e">🤖</div><p>IA & agents</p></div>
+    </div>
+  </section>
+
+</main>
+<footer>© 2026 Thierno Diallo · CV en ligne hébergé sur GitHub Pages</footer>
+</body>
+</html>
