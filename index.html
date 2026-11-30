@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thierno Diallo — Architecte & Tech Lead Power Platform</title>
-<meta name="description" content="CV en ligne de Thierno Mohamadou Diame Diallo, Architecte & Tech Lead Microsoft Power Platform, certifié PL-600.">
-<!-- Aperçu LinkedIn (Open Graph) -->
+<meta name="description" content="CV en ligne de Thierno Diallo, Architecte & Tech Lead Microsoft Power Platform, certifié PL-600.">
 <meta property="og:title" content="Thierno Diallo — Architecte & Tech Lead Power Platform">
-<meta property="og:description" content="CV en ligne — Power Apps, Power Automate, Dataverse, gouvernance Power Platform. Certifié PL-600.">
+<meta property="og:description" content="CV en ligne — Power Apps, Power Automate, Dataverse, Copilot Studio. Certifié PL-600, PL-400, PL-200.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://naldodiallo.github.io/CV_Thierno_DIALLO/">
 <meta property="og:image" content="https://naldodiallo.github.io/CV_Thierno_DIALLO/photo.jpg">
@@ -16,12 +15,12 @@
 <style>
   :root{
     --ink:#1b1530; --muted:#5d5873; --line:#e7e3f1; --bg:#f7f5fb; --card:#fff;
-    --violet:#742774; --violet2:#9b3f9b; --teal:#0f7b8a; --soft:#f3e9f3;
+    --violet:#742774; --teal:#0f7b8a; --soft:#f3e9f3;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:var(--violet);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
 
   header{background:linear-gradient(135deg,#3a1240 0%,var(--violet) 55%,var(--teal) 130%);color:#fff;padding:56px 0 90px}
   .hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
@@ -29,9 +28,9 @@
     background:#fff center/cover no-repeat;display:grid;place-items:center;font-size:52px;font-weight:800;color:var(--violet);flex-shrink:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .hero h1{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
   .hero .role{font-size:18px;font-weight:500;opacity:.95;margin-top:6px}
-  .hero .pitch{max-width:560px;margin-top:14px;opacity:.9;font-size:15px}
+  .hero .pitch{max-width:580px;margin-top:14px;opacity:.92;font-size:15px}
   .btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;border:0}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;border:0;font-family:inherit}
   .btn.primary{background:#fff;color:var(--violet)} .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
   .btn:hover{text-decoration:none;transform:translateY(-1px)}
 
@@ -41,34 +40,43 @@
   h2 .ic{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:17px}
 
   .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .contact div{font-size:14px} .contact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  .contact div{font-size:14px;word-break:break-word} .contact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 
   .timeline{position:relative;padding-left:26px}
   .timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .item{position:relative;padding-bottom:26px} .item:last-child{padding-bottom:0}
+  .item{position:relative;padding-bottom:28px} .item:last-child{padding-bottom:0}
   .item:before{content:"";position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--violet)}
   .item.current:before{background:var(--violet)}
   .item .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
   .item h3{font-size:17px;font-weight:700}
   .org{color:var(--violet);font-weight:600;font-size:15px}
+  .meta{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .proj{font-size:14.5px;font-weight:600;margin-top:10px;color:var(--teal)}
   .date{font-size:13px;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .item ul{list-style:none;margin-top:10px}
+  .item ul{list-style:none;margin-top:6px}
   .item li{font-size:14.5px;color:#36304a;padding:3px 0 3px 24px;position:relative}
   .item li:before{content:"▹";position:absolute;left:6px;color:var(--teal);font-weight:700}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .stack span{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:13.5px;padding:6px 12px;border-radius:8px;background:var(--soft);color:var(--violet);font-weight:500}
   .tag.t{background:#e3f3f5;color:var(--teal)}
-  .sub{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:18px 0 10px}
-  .sub:first-of-type{margin-top:0}
+  .sub{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:20px 0 10px}
+  .sub.first{margin-top:0}
   .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 30px}
   .bar label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px}
   .bar .track{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
   .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--teal))}
 
+  .certs{display:grid;gap:18px}
   .cert{display:flex;gap:16px;align-items:center}
-  .badge{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
-  .cert h3{font-size:16px} .cert p{font-size:14px;color:var(--muted)}
+  .badge{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+  .badge.az{background:linear-gradient(135deg,#0063b1,#00a2ed)}
+  .badge.d365{background:linear-gradient(135deg,#002050,#0b53ce)} .badge.cs{background:linear-gradient(135deg,#0f7b8a,#2bb3a3)}
+  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+  .verify{margin-top:20px;font-size:14px;font-weight:600}
+  .cert h3{font-size:15.5px} .cert p{font-size:14px;color:var(--muted)}
 
   .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
   .hobby{background:var(--bg);border-radius:14px;padding:20px;text-align:center;border:1px solid var(--line)}
@@ -79,8 +87,9 @@
   @media print{
     body{background:#fff} header{padding:24px 0 30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     main{margin-top:12px} .btns,footer{display:none}
-    .card{box-shadow:none;break-inside:avoid;padding:16px 20px;margin-bottom:12px}
-    .bar .fill,.badge,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{box-shadow:none;padding:16px 20px;margin-bottom:12px}
+    .item{break-inside:avoid}
+    .bar .fill,.badge,.tag,.avatar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -92,13 +101,14 @@
          <div class="avatar" style="background-image:url('photo.jpg');color:transparent">TD</div> -->
     <div class="avatar">TD</div>
     <div>
-      <h1>Thierno Mohamadou Diame Diallo</h1>
-      <div class="role">Architecte & Tech Lead Microsoft Power Platform · Certifié PL-600</div>
-      <p class="pitch">J'aide les organisations à digitaliser leurs processus métier avec Power Apps, Power Automate et Dataverse : de l'architecture de la solution à la gouvernance de la plateforme, en passant par le pilotage technique des équipes.</p>
+      <h1>Thierno DIALLO</h1>
+      <div class="role">Architecte & Tech Lead Microsoft Power Platform · 6 certifications Microsoft (dont PL-600)</div>
+      <p class="pitch">Ingénieur informatique avec plus de 6 ans d'expérience, dont 5 sur Microsoft Power Platform. Je conçois et pilote des solutions low-code d'entreprise (Power Apps, Power Automate, Dataverse, SharePoint), de l'architecture à la gouvernance, avec un intérêt marqué pour l'IA et le prompt engineering.</p>
       <div class="btns">
         <button class="btn primary" onclick="window.print()">⬇ Télécharger mon CV (PDF)</button>
-        <a class="btn ghost" href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/thierno-diallo-4b4301191" target="_blank" rel="noopener">in LinkedIn</a>
         <a class="btn ghost" href="https://github.com/naldodiallo" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="mailto:thiernaldo7@gmail.com">✉ Me contacter</a>
       </div>
     </div>
   </div>
@@ -109,40 +119,113 @@
   <section class="card">
     <h2><span class="ic">📇</span>Contact</h2>
     <div class="contact">
-      <div><b>Localisation</b>Nice, France</div>
-      <div><b>E-mail</b><a href="mailto:votre.email@exemple.com">votre.email@exemple.com</a></div>
-      <div><b>Téléphone</b>+33 6 00 00 00 00</div>
-      <div><b>Langues</b>Français · Anglais</div>
+      <div><b>Localisation</b>Nice · Sophia Antipolis, France</div>
+      <div><b>E-mail</b><a href="mailto:thiernaldo7@gmail.com">thiernaldo7@gmail.com</a></div>
+      <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/thierno-diallo-4b4301191" target="_blank" rel="noopener">thierno-diallo-4b4301191</a></div>
+      <div><b>GitHub</b><a href="https://github.com/naldodiallo" target="_blank" rel="noopener">naldodiallo</a></div>
     </div>
   </section>
 
   <section class="card">
     <h2><span class="ic">💼</span>Expériences professionnelles</h2>
     <div class="timeline">
+
       <div class="item current">
         <div class="top"><h3>Architecte & Tech Lead Power Platform</h3><span class="date">Juin 2025 — aujourd'hui</span></div>
-        <div class="org">CGI France · en mission chez GSF</div>
+        <div class="org">CGI France</div>
+        <div class="meta">Valbonne · Client : GSF SAS (Groupe Services France) — D2ID</div>
+        <div class="proj">Transformation digitale des processus RH : e-Embauche & dématérialisation des feuilles d'heures</div>
         <ul>
-          <li>Architecture et pilotage technique du projet RH <b>e-Embauche</b> (digitalisation du processus d'embauche).</li>
-          <li>Conception de la solution de <b>dématérialisation des feuilles d'heures</b>.</li>
-          <li>Administration de la Power Platform : environnements, sécurité, stratégies DLP et gouvernance.</li>
+          <li>Définition de l'architecture fonctionnelle et technique des solutions : scalabilité, alignement avec le SI et les objectifs métier.</li>
+          <li>Pilotage de la mise en œuvre avec les équipes métier, les experts techniques et les parties prenantes.</li>
+          <li>Animation des réunions techniques et coordination entre équipes fonctionnelles et techniques.</li>
+          <li>Validation des choix d'architecture et participation aux comités d'architecture.</li>
+          <li>Administration de la Power Platform : gouvernance des environnements (rôles de sécurité, équipes, business units, données) et déploiements selon les bonnes pratiques Microsoft.</li>
+          <li>Amélioration continue (performance, sécurité, maintenabilité) et promotion des standards de développement low-code.</li>
         </ul>
+        <div class="stack"><span>Power Apps</span><span>Power Automate</span><span>Dataverse</span><span>ALM</span><span>Gouvernance</span></div>
       </div>
+
       <div class="item">
-        <div class="top"><h3>Consultant / Tech Lead Power Platform</h3><span class="date">Juin 2022 — Juin 2025</span></div>
+        <div class="top"><h3>Application Developer — Power Platform</h3><span class="date">Févr. 2023 — Juin 2025</span></div>
         <div class="org">Atos France</div>
+        <div class="meta">Valbonne · Client : GSF SAS — D2ID</div>
+        <div class="proj">Dématérialisation des feuilles d'heures</div>
         <ul>
-          <li>Conception et développement d'applications Power Apps et de flux Power Automate pour des clients grands comptes.</li>
-          <li>Encadrement technique, revues de code et bonnes pratiques ALM.</li>
+          <li>Conception et développement d'une application Power Apps de dématérialisation des feuilles d'heures des salariés de production.</li>
+          <li>Solution Power Apps de collecte des données pour la dématérialisation des bulletins de salaire.</li>
+          <li>Connecteur personnalisé avec authentification OAuth 2.0 pour l'intégration sécurisée avec l'outil RH.</li>
+          <li>Optimisation des déploiements via les variables d'environnement ; composants Power Apps réutilisables.</li>
+          <li>Flux d'import via Dataflows avec réduction significative des temps de traitement.</li>
+          <li>Accompagnement des développeurs citoyens : formation, support, CoE Starter Kit, documentation.</li>
         </ul>
+        <div class="stack"><span>Power Apps</span><span>Custom Connector</span><span>OAuth 2.0</span><span>Dataflows</span></div>
       </div>
+
       <div class="item">
-        <div class="top"><h3>Consultant Power Platform</h3><span class="date">Avant 2022</span></div>
-        <div class="org">Atos Sénégal</div>
+        <div class="top"><h3>Application Developer — Power Platform</h3><span class="date">Juin 2022 — Févr. 2023</span></div>
+        <div class="org">Atos France</div>
+        <div class="meta">Valbonne · Client : Ville de Cannes & Agglomération Cannes Pays de Lérins</div>
+        <div class="proj">Migration de serveur de fichiers et pilote Intranet SharePoint</div>
         <ul>
-          <li>Développement de solutions low-code sur Microsoft Power Platform.</li>
+          <li>Architecture SharePoint en sites Hub et sites de communication ; arborescence documentaire et GED.</li>
+          <li>Gestion des habilitations via SharePoint et Azure AD ; moteur de recherche PnP Modern Search.</li>
+          <li>Workflows d'approbation de contenus avec Power Automate ; script PowerShell de déploiement de thème.</li>
+          <li>Application Power Apps de petites annonces avec workflow de validation et de publication.</li>
+        </ul>
+        <div class="stack"><span>SharePoint Online</span><span>Azure AD</span><span>PnP</span><span>PowerShell</span></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Ingénieur logiciel</h3><span class="date">Mars — Avr. 2022</span></div>
+        <div class="org">Direction générale des Impôts et Domaines du Sénégal</div>
+        <div class="meta">Dakar · DReSCOF</div>
+        <div class="proj">Exploitation et consolidation de la matrice cadastrale</div>
+        <ul>
+          <li>Nettoyage, dédoublonnage et unification des données dans une base consolidée.</li>
+          <li>Rapprochement des données cadastrales (NICAD) avec la base ANSD pour l'attribution des NINEA, puis croisement avec SIGTAS.</li>
+          <li>Automatisation du partitionnement des données par centre fiscal avec Talend Open Studio.</li>
+        </ul>
+        <div class="stack"><span>Talend</span><span>SQL</span><span>Qualité des données</span></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Ingénieur Études et Développement</h3><span class="date">Déc. 2020 — Déc. 2021</span></div>
+        <div class="org">Atos Sénégal</div>
+        <div class="meta">Dakar</div>
+        <div class="proj">Système de gestion des remboursements — Power Platform</div>
+        <ul>
+          <li>Analyse fonctionnelle, conception technique et modélisation Dataverse.</li>
+          <li>Application Model-Driven avec règles métier en JavaScript (web resources).</li>
+          <li>Plugins C# (PreOperation / PostOperation) déployés via Plugin Registration Tool.</li>
+        </ul>
+        <div class="proj">Outil de gestion du référentiel documentaire — Société Générale Sénégal</div>
+        <ul>
+          <li>Site SharePoint dédié : bibliothèques, rôles, niveaux de sécurité.</li>
+          <li>Approbations hiérarchiques avec Power Automate et application Canvas de suivi des validations.</li>
+        </ul>
+        <div class="stack"><span>Dataverse</span><span>Model-Driven</span><span>C#</span><span>JavaScript</span><span>SharePoint</span></div>
+      </div>
+
+      <div class="item">
+        <div class="top"><h3>Développeur web</h3><span class="date">Sept. — Déc. 2019</span></div>
+        <div class="org">EmpireDigital.info</div>
+        <div class="meta">Sénégal</div>
+        <ul>
+          <li>Boutique en ligne sous PrestaShop et intégration du paiement en ligne PayExpress.</li>
+          <li>Mise à jour et maintenance du plugin PayExpress pour la dernière version de PrestaShop.</li>
         </ul>
       </div>
+
+      <div class="item">
+        <div class="top"><h3>Consultant développeur mobile</h3><span class="date">Août — Sept. 2019</span></div>
+        <div class="org">SIAGE Conseils</div>
+        <div class="meta">Dakar</div>
+        <ul>
+          <li>Applications mobiles multiplateformes avec Flutter : développement, tests fonctionnels et déploiement smartphones / tablettes.</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -150,44 +233,74 @@
     <h2><span class="ic">🎓</span>Formation</h2>
     <div class="timeline">
       <div class="item">
-        <div class="top"><h3>Master Informatique — Systèmes d'Informations Répartis</h3></div>
-        <div class="org">Université Cheikh Anta Diop (UCAD), Dakar</div>
+        <div class="top"><h3>Diplôme d'Ingénieur Informatique — Systèmes d'Information Répartis</h3><span class="date">2018 — 2020</span></div>
+        <div class="org">Université Cheikh Anta Diop de Dakar (UCAD)</div>
+        <div class="meta">Master Informatique · Mathématiques et Informatique</div>
       </div>
       <div class="item">
-        <div class="top"><h3>Licence Informatique</h3></div>
-        <div class="org">Université Cheikh Anta Diop (UCAD), Dakar</div>
+        <div class="top"><h3>Licence Informatique</h3><span class="date">2015 — 2018</span></div>
+        <div class="org">Université Cheikh Anta Diop de Dakar (UCAD)</div>
       </div>
     </div>
   </section>
 
   <section class="card">
     <h2><span class="ic">🛠️</span>Compétences</h2>
-    <div class="sub">Professionnelles</div>
+    <div class="sub first">Power Platform & Microsoft 365</div>
     <div class="tags">
-      <span class="tag">Power Apps (Canvas & Model-driven)</span><span class="tag">Power Apps Code Apps</span>
-      <span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">Power Pages</span>
-      <span class="tag">Copilot Studio</span><span class="tag">ALM & pipelines</span><span class="tag">Gouvernance & CoE</span>
-      <span class="tag t">Architecture de solution</span><span class="tag t">Leadership technique</span>
-      <span class="tag t">SharePoint · Microsoft 365</span><span class="tag t">Azure</span>
+      <span class="tag">Power Apps (Canvas, Model-Driven, Code Apps)</span><span class="tag">Power Automate</span>
+      <span class="tag">Dataverse</span><span class="tag">Connecteurs personnalisés</span><span class="tag">Dataflows</span>
+      <span class="tag">ALM & variables d'environnement</span><span class="tag">Gouvernance & CoE Starter Kit</span>
+      <span class="tag">SharePoint Online</span><span class="tag">Azure AD / Entra ID</span><span class="tag">Copilot Studio</span>
     </div>
-    <div class="sub">Personnelles</div>
+    <div class="sub">Développement & données</div>
+    <div class="tags">
+      <span class="tag t">C# (plugins)</span><span class="tag t">JavaScript</span><span class="tag t">PowerShell</span>
+      <span class="tag t">OAuth 2.0</span><span class="tag t">SQL</span><span class="tag t">Talend</span><span class="tag t">Flutter</span><span class="tag t">PrestaShop</span>
+    </div>
+    <div class="sub">Savoir-être</div>
     <div class="bars">
+      <div class="bar"><label>Leadership technique <span>90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div>
       <div class="bar"><label>Esprit d'équipe <span>95%</span></label><div class="track"><div class="fill" style="width:95%"></div></div></div>
-      <div class="bar"><label>Rigueur <span>90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div>
       <div class="bar"><label>Pédagogie <span>90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div>
       <div class="bar"><label>Adaptabilité <span>95%</span></label><div class="track"><div class="fill" style="width:95%"></div></div></div>
     </div>
   </section>
 
   <section class="card">
-    <h2><span class="ic">🏅</span>Certifications</h2>
-    <div class="cert">
-      <div class="badge">PL-600</div>
-      <div>
-        <h3>Microsoft Certified: Power Platform Solution Architect Expert</h3>
-        <p>Microsoft — conception de solutions Power Platform de bout en bout.</p>
+    <h2><span class="ic">🏅</span>Certifications Microsoft</h2>
+    <div class="certs">
+      <div class="cert">
+        <div class="badge">PL-600</div>
+        <div><h3>Microsoft Certified: Power Platform Solution Architect Expert</h3><p>Microsoft · obtenue en août 2022 · valide jusqu'en août 2027</p></div>
+      </div>
+      <div class="cert">
+        <div class="badge">PL-400</div>
+        <div><h3>Microsoft Certified: Power Platform Developer Associate</h3><p>Microsoft · obtenue en février 2025 · valide jusqu'en février 2027</p></div>
+      </div>
+      <div class="cert">
+        <div class="badge">PL-200</div>
+        <div><h3>Microsoft Certified: Power Platform Functional Consultant Associate</h3><p>Microsoft · obtenue en juin 2021 · valide jusqu'en juin 2027</p></div>
+      </div>
+      <div class="cert">
+        <div class="badge az">AI-900</div>
+        <div><h3>Microsoft Certified: Azure AI Fundamentals</h3><p>Microsoft · obtenue en décembre 2024</p></div>
+      </div>
+      <div class="cert">
+        <div class="badge d365">MB-910</div>
+        <div><h3>Microsoft Certified: Dynamics 365 Fundamentals (CRM)</h3><p>Microsoft · obtenue en juillet 2021</p></div>
+      </div>
+      <div class="cert">
+        <div class="badge">PL-900</div>
+        <div><h3>Microsoft Certified: Power Platform Fundamentals</h3><p>Microsoft · obtenue en janvier 2021</p></div>
       </div>
     </div>
+    <div class="sub">Microsoft Applied Skills</div>
+    <div class="certs">
+      <div class="cert"><div class="badge cs">AS</div><div><h3>Créer des agents dans Microsoft Copilot Studio</h3><p>Microsoft Applied Skills · juin 2026</p></div></div>
+      <div class="cert"><div class="badge cs">AS</div><div><h3>Améliorer les agents avec des fonctionnalités autonomes</h3><p>Microsoft Applied Skills · juillet 2026</p></div></div>
+    </div>
+    <p class="verify"><a href="https://learn.microsoft.com/fr-fr/users/thiernodiallo-3640/transcript/dwo80hqmp6j9l83" target="_blank" rel="noopener">✔ Vérifier mes certifications sur Microsoft Learn</a></p>
   </section>
 
   <section class="card">
@@ -196,7 +309,7 @@
       <div class="hobby"><div class="e">⚽</div><p>Football</p></div>
       <div class="hobby"><div class="e">🥊</div><p>Boxe thaï</p></div>
       <div class="hobby"><div class="e">🏃🏾</div><p>Course à pied</p></div>
-      <div class="hobby"><div class="e">🤖</div><p>IA & agents</p></div>
+      <div class="hobby"><div class="e">🤖</div><p>IA & prompt engineering</p></div>
     </div>
   </section>
 
