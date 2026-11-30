@@ -104,6 +104,16 @@
   .hobby{transition:transform .2s,box-shadow .2s} .hobby:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(40,20,60,.08)}
   .hobby p{margin-top:12px}
   .verify a{display:inline-flex;align-items:center;gap:8px}
+  .hero>div:last-child{flex:1;min-width:280px}
+  .hero .lead{font-size:19px;font-weight:600;line-height:1.45;max-width:720px;margin-top:16px}
+  .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:22px}
+  .hl{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+  .hl-ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--violet);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+  .hl h4{font-size:15.5px;font-weight:700;margin-bottom:4px}
+  .hl p{font-size:14px;line-height:1.5;opacity:.9}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+  @media print{.hl{background:#f3e9f3;border-color:#e7e3f1;color:var(--ink)} .chips span{background:#fff;border-color:#e7e3f1}}
 </style>
 </head>
 <body>
@@ -116,11 +126,28 @@
     <div>
       <h1>Thierno DIALLO</h1>
       <div class="role">Architecte & Tech Lead Microsoft Power Platform · 6 certifications Microsoft (dont PL-600)</div>
-      <div class="pitch">
-        <p class="lead">Je transforme les processus métier en solutions digitales performantes et intelligentes avec Microsoft Power Platform et Copilot Studio.</p>
-        <p>Certifié Microsoft Solution Architect Expert (PL-600), Power Platform Developer (PL-400) et Functional Consultant (PL-200), j'aide depuis <strong>plus de 5 ans</strong> les entreprises à concevoir, industrialiser et faire évoluer des solutions métiers innovantes, sécurisées et à grande échelle.</p>
-        <p>De l'architecture à la gouvernance, en passant par le développement et l'amélioration continue, je mets la puissance de la Power Platform, de l'IA générative et de <strong>Microsoft Copilot Studio</strong> au service de la performance opérationnelle.</p>
-        <p>Mon atout : transformer les besoins métier en solutions intelligentes, automatisées et créatrices de valeur, en alliant la vision d'un architecte, l'efficacité du low-code et la puissance des agents IA. J'aime faire grandir les équipes et diffuser les bonnes pratiques Power Platform.</p>
+      <p class="lead">Je transforme les processus métier en solutions digitales performantes et intelligentes avec Microsoft Power Platform et Copilot Studio.</p>
+      <div class="highlights">
+        <div class="hl">
+          <div class="hl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <div><h4>Triple certifié Microsoft</h4>
+            <div class="chips"><span>PL-600 · Solution Architect Expert</span><span>PL-400 · Developer</span><span>PL-200 · Functional Consultant</span></div></div>
+        </div>
+        <div class="hl">
+          <div class="hl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
+          <div><h4>Plus de 5 ans d'expérience</h4>
+            <p>Concevoir, industrialiser et faire évoluer des solutions métiers innovantes, sécurisées et à grande échelle.</p></div>
+        </div>
+        <div class="hl">
+          <div class="hl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+          <div><h4>De l'architecture à la gouvernance</h4>
+            <p>Développement et amélioration continue avec Power Platform, IA générative et Copilot Studio, au service de la performance opérationnelle.</p></div>
+        </div>
+        <div class="hl">
+          <div class="hl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div><h4>Mon atout</h4>
+            <p>Transformer les besoins métier en solutions intelligentes, automatisées et créatrices de valeur : vision d'architecte, efficacité du low-code et puissance des agents IA.</p></div>
+        </div>
       </div>
       <div class="btns">
         <button class="btn primary" onclick="window.print()"><svg class="svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger mon CV (PDF)</button>
