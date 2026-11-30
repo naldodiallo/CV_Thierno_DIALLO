@@ -118,8 +118,14 @@ h2+.sub{margin-top:0}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:6px 0 40px}
 
 @media (max-width:760px){
-  .links{display:none} .lang{margin-left:auto}
-  header{padding:80px 0 80px} .avatar{width:140px;height:140px}
+  html{scroll-padding-top:108px}
+  .navin{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px 12px}
+  .brand{order:1} .lang{order:2;margin-left:auto}
+  .links{order:3;width:100%;margin-left:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px}
+  .links::-webkit-scrollbar{display:none}
+  .links a{white-space:nowrap;font-size:13.5px;padding:6px 12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);opacity:1}
+  .topnav{background:rgba(42,14,48,.55);backdrop-filter:blur(10px)}
+  header{padding:124px 0 80px} .avatar{width:140px;height:140px}
   .card{padding:22px 18px} .job,.edu{gap:12px} .logo{width:40px;height:40px;font-size:11px}
   .job:not(:last-child)::after{left:19px;top:48px}
   .prev{flex-direction:column}
