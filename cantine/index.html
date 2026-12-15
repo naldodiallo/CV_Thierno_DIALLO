@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menus de la cantine</title>
+<meta name="claude:search" content="Application de cantine pour consulter les menus de la semaine, avec les allergènes de chaque plat. On y choisit son menu du jour parmi plusieurs, on vote avec un pouce ou un cœur, on note et commente chaque plat, et on note l'équipe de cuisine et de service. Interface colorée façon ardoise de restaurant, adaptée au mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17120f);--ink:light-dark(#1f1a17,#f6efe9);--mute:light-dark(#6b625c,#b8aca3);
+--red:light-dark(#d4372a,#e0493b);--redk:light-dark(#a82418,#ff8a7d);--sun:#f5b301;--card:light-dark(#fff,#221b17);
+--line:light-dark(#eadfd7,#3a302a);--soft:light-dark(#fbf3ee,#2a221d);--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--red);color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:22px;padding-bottom:14px}
+.top h1{font-size:clamp(32px,6vw,52px);flex:1 1 260px}
+.top p{margin:4px 0 0;font-size:16px;opacity:.92}
+nav.tabs{display:flex;gap:6px}
+.tabs a{color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:#fff;color:var(--red)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 18px;scroll-snap-type:x mandatory;max-width:1240px;margin:0 auto}
+.days button{flex:none;scroll-snap-align:start;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:14px;padding:8px 16px;min-height:44px;text-align:left;line-height:1.2}
+.days button b{display:block;font-size:17px}.days button span{font-size:13px;opacity:.9}
+.days button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1f1a17}
+.days button.today span::after{content:" · aujourd'hui"}
+.bar{background:var(--soft);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;padding-bottom:12px}
+.bar strong{margin-right:4px;font-size:15px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.status{font-size:13px;color:var(--mute);margin-left:auto}
+main{padding:24px 0 48px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px;margin-bottom:18px}
+.intro h2{font-size:clamp(26px,4vw,38px)}
+.intro p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.menu{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.menu.mine{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.mhead{display:flex;align-items:center;gap:14px;padding:16px 18px;color:#fff}
+.mhead svg{flex:none;width:72px;height:72px}
+.mhead h3{font-size:28px}.mhead p{margin:2px 0 0;font-size:14px;opacity:.95}
+.alert{display:flex;gap:8px;align-items:flex-start;background:light-dark(#fde7e4,#3d1e1a);color:var(--warn);font-weight:700;font-size:14px;padding:8px 18px}
+.alert svg{flex:none;margin-top:3px}
+ol.dishes{list-style:none;margin:0;padding:6px 18px;flex:1}
+.dish{padding:12px 0;border-bottom:1px dashed var(--line)}
+.dish:last-child{border:0}
+.dish small{display:block;text-transform:none;color:var(--mute);font-size:13px;font-weight:800}
+.dish .name{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-weight:800;font-size:17px}
+.dish.bad .name span:first-child{color:var(--warn)}
+.alls{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.al{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.al.hit{background:var(--warn);border-color:var(--warn);color:#fff;font-weight:800}
+.al.none{color:var(--ok);background:transparent;border-color:transparent;padding-left:0}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.stars{color:var(--sun);letter-spacing:1px;font-size:15px;white-space:nowrap}
+.link{background:none;border:0;padding:6px 0;color:var(--redk);font-weight:800;text-decoration:underline;min-height:36px}
+.mfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;border-top:1.5px solid var(--line);background:var(--soft)}
+.react{display:flex;gap:6px}
+.rb{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;min-height:44px;font-weight:800}
+.rb svg{width:20px;height:20px}
+.rb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rb.heart[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pick{margin-left:auto;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;padding:0 18px;min-height:44px}
+.pick[aria-pressed=true]{background:var(--sun);color:#1f1a17}
+.count{font-size:13px;color:var(--mute);width:100%}
+.legend{margin-top:36px;padding:20px;border-radius:22px;background:var(--soft)}
+.legend h3{font-size:24px;margin-bottom:8px}
+.legend ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:4px 16px;margin:0;padding:0;list-style:none;font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.person{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;text-align:center;padding-bottom:16px}
+.person .ph{background:var(--soft);display:block;aspect-ratio:4/3;width:100%}
+.person .ph img,.person .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.person h3{font-size:24px;margin-top:12px}
+.person p{margin:2px 0 6px;color:var(--mute)}
+.person .rate{justify-content:center}
+.person .pick{margin:10px auto 0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:0}
+.ov.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+@media(min-width:700px){.ov{align-items:center;padding:24px}.sheet{border-radius:22px}}
+.sheet h2{font-size:30px;padding-right:48px}
+.sheet .x{float:right;border:0;background:var(--soft);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
+.sum{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+.sum b{font-family:"Baloo 2",sans-serif;font-size:44px;line-height:1}
+.bars{display:grid;gap:3px;flex:1;font-size:13px}
+.bars div{display:grid;grid-template-columns:2.2em 1fr 2em;gap:6px;align-items:center}
+.bars i{display:block;height:8px;border-radius:4px;background:var(--line)}
+.bars i span{display:block;height:100%;border-radius:4px;background:var(--sun)}
+form.rev{background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:10px}
+.pickstars{display:flex;gap:2px}
+.pickstars button{border:0;background:none;font-size:32px;line-height:1;width:44px;height:44px;color:var(--line);padding:0}
+.pickstars button.on{color:var(--sun)}
+textarea{font:inherit;font-size:16px;width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.frow .pick{margin-left:0}
+.ghost{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-weight:700}
+.msg{font-size:14px;color:var(--mute)}
+ul.revs{list-style:none;padding:0;margin:16px 0 0}
+ul.revs li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.revs .who{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+ul.revs .who time{font-weight:400;color:var(--mute);font-size:13px}
+ul.revs p{margin:4px 0 0;overflow-wrap:anywhere}
+.empty{color:var(--mute);padding:12px 0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.rb,.pick,.chip{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>La cantine</h1>
+      <p>Menus de la semaine, allergènes, votes et avis.</p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#menus" id="tab-menus">Menus</a>
+      <a href="#equipe" id="tab-equipe">L'équipe</a>
+    </nav>
+  </div>
+  <div class="days" id="days" role="group" aria-label="Jour de la semaine"></div>
+</header>
+
+<div class="bar" id="allergyBar">
+  <div class="wrap">
+    <strong>Mes allergies :</strong>
+    <span id="allergyChips" style="display:contents"></span>
+    <span class="status" id="status">Chargement…</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="v-menus">
+    <div class="intro"><h2 id="dayTitle">Menus du jour</h2><p id="daySub">Choisissez votre menu, votez et notez les plats.</p></div>
+    <div class="grid" id="menus"></div>
+    <div class="legend">
+      <h3>Les 14 allergènes réglementaires</h3>
+      <ul id="legend"></ul>
+    </div>
+    <p class="note">Menus, plats et équipe donnés en exemple : remplacez-les dans le tableau de données de la page.</p>
+  </section>
+  <section id="v-equipe" hidden>
+    <div class="intro"><h2>L'équipe de cuisine et de service</h2><p>Notez et remerciez ceux qui vous régalent.</p></div>
+    <div class="team" id="team"></div>
+    <p class="note">Portraits illustrés en attendant les photos : ajoutez le chemin d'une photo dans le champ <code>photo</code> de chaque membre.</p>
+  </section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="sheet">
+    <button class="x" id="dlgClose" aria-label="Fermer">×</button>
+    <h2 id="dlgTitle"></h2>
+    <p class="msg" id="dlgSub"></p>
+    <div class="sum" id="dlgSum"></div>
+    <form class="rev" id="revForm">
+      <strong id="formLabel">Votre note</strong>
+      <div class="pickstars" id="pickStars" role="radiogroup" aria-label="Note sur 5"></div>
+      <textarea id="revText" maxlength="500" placeholder="Votre commentaire (facultatif)"></textarea>
+      <div class="frow">
+        <button class="pick" type="submit" id="revSave">Publier</button>
+        <button class="ghost" type="button" id="revDel" hidden>Supprimer mon avis</button>
+        <span class="msg" id="revMsg" aria-live="polite"></span>
+      </div>
+    </form>
+    <ul class="revs" id="revList"></ul>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- Données (exemple) ---------- */
+const ALLERGENS = {
+  gluten:'Gluten', crust:'Crustacés', oeuf:'Œufs', poisson:'Poisson', arachide:'Arachides', soja:'Soja',
+  lait:'Lait', coque:'Fruits à coque', celeri:'Céleri', moutarde:'Moutarde', sesame:'Sésame',
+  sulfite:'Sulfites', lupin:'Lupin', mollusque:'Mollusques'
+};
+const D = {
+  // entrées
+  carottes:['Carottes râpées au citron',[]],
+  oeufmayo:['Œuf mayonnaise',['oeuf','moutarde']],
+  taboule:['Taboulé à la menthe',['gluten']],
+  betterave:['Salade de betteraves et feta',['lait']],
+  veloute:['Velouté de potiron',['lait','celeri']],
+  houmous:['Houmous et crudités',['sesame']],
+  surimi:['Salade de pâtes au surimi',['gluten','crust','oeuf','poisson']],
+  concombre:['Concombre à la crème',['lait']],
+  pizza:['Mini-pizza tomate',['gluten','lait']],
+  lentilles:['Salade de lentilles',['moutarde']],
+  avocat:['Avocat vinaigrette',['moutarde','sulfite']],
+  rouleau:['Rouleau de printemps',['crust','soja','arachide']],
+  // plats
+  poulet:['Poulet rôti, haricots verts',[]],
+  lasagnes:['Lasagnes à la bolognaise',['gluten','lait','oeuf','celeri']],
+  curry:['Curry de pois chiches, riz basmati',['moutarde']],
+  poissonp:['Filet de colin pané, purée',['gluten','poisson','lait','oeuf']],
+  chili:['Chili sin carne',['soja','celeri']],
+  mafe:['Mafé de bœuf, riz blanc',['arachide']],
+  boeuf:['Bœuf bourguignon, tagliatelles',['gluten','oeuf','sulfite','celeri']],
+  gratin:['Gratin de légumes au fromage',['lait']],
+  pad:['Pad thaï aux crevettes',['crust','arachide','soja','oeuf','poisson']],
+  saumon:['Pavé de saumon, riz aux légumes',['poisson']],
+  risotto:['Risotto aux champignons',['lait','sulfite','celeri']],
+  yassa:['Poulet yassa, riz',['moutarde']],
+  burger:['Burger végétal, potatoes',['gluten','soja','sesame','moutarde']],
+  moules:['Moules marinières, frites',['mollusque','sulfite','celeri','lait']],
+  couscous:['Couscous de légumes',['gluten','celeri']],
+  tajine:["Tajine d'agneau aux abricots",['coque']],
+  // desserts
+  pomme:['Pomme bio',[]],
+  yaourt:['Yaourt nature',['lait']],
+  mousse:['Mousse au chocolat',['lait','oeuf']],
+  clafoutis:['Clafoutis aux cerises',['gluten','lait','oeuf']],
+  salade:['Salade de fruits frais',[]],
+  brownie:['Brownie aux noix',['gluten','lait','oeuf','coque']],
+  compote:['Compote pomme-poire',[]],
+  flan:['Flan pâtissier',['gluten','lait','oeuf']],
+  ananas:['Ananas frais',[]],
+  tarte:['Tarte au citron',['gluten','lait','oeuf']]
+};
+const OPTIONS = {
+  classique:{name:'Classique', tag:'Le traditionnel du chef', color:'#d4372a', food:['#e9a23b','#7aa83a','#8a4b2a']},
+  vege:{name:'Végétarien', tag:'Sans viande ni poisson', color:'#2f8f4e', food:['#f08a24','#c9d94a','#d24d57']},
+  monde:{name:'Du monde', tag:"Une recette d'ailleurs", color:'#2b63b8', food:['#f5b301','#e0493b','#6a3d9a']}
+};
+// [entrée, plat, dessert] par option, du lundi au vendredi
+const WEEK = [
+  {classique:['carottes','poulet','yaourt'], vege:['betterave','curry','pomme'], monde:['rouleau','mafe','ananas']},
+  {classique:['oeufmayo','lasagnes','mousse'], vege:['houmous','chili','compote'], monde:['taboule','yassa','salade']},
+  {classique:['surimi','poissonp','clafoutis'], vege:['concombre','gratin','pomme'], monde:['avocat','pad','ananas']},
+  {classique:['veloute','boeuf','flan'], vege:['lentilles','risotto','yaourt'], monde:['houmous','couscous','salade']},
+  {classique:['pizza','moules','tarte'], vege:['carottes','burger','brownie'], monde:['taboule','tajine','compote']}
+];
+const COURSES = ['Entrée','Plat','Dessert'];
+const STAFF = [
+  {id:'mariama', name:'Mariama', role:'Cheffe de cuisine', cook:true, skin:'#7a4a2c', hair:'#1b1310', bg:'#f5b301', hairstyle:'wrap', photo:''},
+  {id:'julien', name:'Julien', role:'Second de cuisine', cook:true, skin:'#f0c8a6', hair:'#6b3d1e', bg:'#ffb4a8', hairstyle:'short', photo:''},
+  {id:'aicha', name:'Aïcha', role:'Pâtissière', cook:true, skin:'#a86b45', hair:'#20140f', bg:'#b7dcc4', hairstyle:'bun', photo:''},
+  {id:'karim', name:'Karim', role:'Service en salle', cook:false, skin:'#c98d63', hair:'#2a1b12', bg:'#a9c4ee', hairstyle:'short', photo:''},
+  {id:'sophie', name:'Sophie', role:'Service en salle', cook:false, skin:'#f3d2b8', hair:'#c88a3a', bg:'#f7c6dd', hairstyle:'long', photo:''}
+];
+
+/* ---------- Utilitaires ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const store = (k,v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('cantine.'+k)); localStorage.setItem('cantine.'+k, JSON.stringify(v)); } catch(e) { return null; } };
+const starTxt = v => '★'.repeat(Math.round(v)) + '☆'.repeat(5-Math.round(v));
+const ICON = {
+  up:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3h-4v12h4V3zM2 14a2 2 0 0 0 2 2h6.3l-1 4.6v.3c0 .4.2.8.4 1.1l1.1 1 6.6-6.6c.4-.4.6-.9.6-1.4V5a2 2 0 0 0-2-2H7c-.8 0-1.5.5-1.8 1.2l-3 7.1c-.1.2-.2.5-.2.7v2z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.6L12 21.4z"/></svg>',
+  warn:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'
+};
+const plate = o => `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#fff"/><circle cx="40" cy="40" r="28" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="2"/><circle cx="31" cy="34" r="11" fill="${o.food[0]}"/><circle cx="50" cy="36" r="9" fill="${o.food[1]}"/><ellipse cx="40" cy="52" rx="13" ry="7" fill="${o.food[2]}"/></svg>`;
+function portrait(p){
+  const hair = {
+    short:`<path d="M60 58c0-22 80-22 80 0v8c-8-10-26-14-40-14s-32 4-40 14z" fill="${p.hair}"/>`,
+    long:`<path d="M54 70c0-40 92-40 92 0v60h-14V74c-8-8-22-12-32-12s-24 4-32 12v56H54z" fill="${p.hair}"/>`,
+    bun:`<circle cx="100" cy="34" r="14" fill="${p.hair}"/><path d="M60 64c0-26 80-26 80 0-10-8-26-12-40-12s-30 4-40 12z" fill="${p.hair}"/>`,
+    wrap:`<path d="M56 66c-4-36 92-36 88 0-12-6-28-10-44-10s-32 4-44 10z" fill="#e0493b"/><circle cx="128" cy="44" r="10" fill="#e0493b"/>`
+  }[p.hairstyle] || '';
+  const hat = p.cook ? `<path d="M64 58h72v-14c10-2 14-10 12-18-3-10-14-12-22-8-4-10-12-14-26-14s-22 4-26 14c-8-4-19-2-22 8-2 8 2 16 12 18z" fill="#fff" stroke="#e5ddd6" stroke-width="2"/>` : '';
+  const shirt = p.cook ? '#ffffff' : '#1f1a17';
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Portrait de ${esc(p.name)}"><rect width="200" height="200" fill="${p.bg}"/>
+  <path d="M30 200c4-40 36-58 70-58s66 18 70 58z" fill="${shirt}"/>${p.cook?'<circle cx="92" cy="170" r="4" fill="#d4372a"/><circle cx="108" cy="170" r="4" fill="#d4372a"/><circle cx="92" cy="186" r="4" fill="#d4372a"/><circle cx="108" cy="186" r="4" fill="#d4372a"/>':'<path d="M88 146l12 16 12-16" fill="#fff"/>'}
+  <rect x="88" y="118" width="24" height="30" fill="${p.skin}"/>
+  ${p.hairstyle==='long'?hair:''}<ellipse cx="100" cy="86" rx="38" ry="44" fill="${p.skin}"/>${p.hairstyle!=='long'?hair:''}
+  <circle cx="86" cy="86" r="4" fill="#1b1310"/><circle cx="114" cy="86" r="4" fill="#1b1310"/>
+  <path d="M86 106q14 12 28 0" stroke="#1b1310" stroke-width="4" fill="none" stroke-linecap="round"/>${hat}</svg>`;
+}
+
+/* ---------- État ---------- */
+const S = {
+  reviews: [], reactions: [], choices: [],
+  uid: null, mode: 'local', names: {},
+  allergies: store('allergies') || [],
+  day: null, view: 'menus', dlg: null, stars: 0
+};
+
+// Semaine courante (lundi → vendredi)
+const today = new Date();
+const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay()+6)%7));
+const DAYS = WEEK.map((m,i) => { const d = new Date(monday); d.setDate(monday.getDate()+i); return {date:ymd(d), d, menus:m}; });
+const todayIdx = DAYS.findIndex(x => x.date === ymd(today));
+S.day = todayIdx >= 0 ? todayIdx : 0;
+
+/* ---------- Stockage : partagé (db) ou local ---------- */
+const local = {
+  data: store('data') || {reviews:{}, reactions:{}, choices:{}},
+  subs: {},
+  on(col, cb){ this.subs[col] = cb; cb(Object.entries(this.data[col]).map(([id,v]) => ({id,...v}))); },
+  async set(col, id, v){ this.data[col][id] = v; store('data', this.data); this.on(col, this.subs[col]); },
+  async del(col, id){ delete this.data[col][id]; store('data', this.data); this.on(col, this.subs[col]); }
+};
+let backend = local;
+const COLS = ['reviews','reactions','choices'];
+function attach(b){
+  backend = b;
+  COLS.forEach(c => b.on(c, rows => { S[c] = rows; render(); if (S.dlg) renderDialog(); }));
+}
+function setStatus(t){ $('status').textContent = t; }
+
+async function connect(){
+  if (typeof window.claude?.use !== 'function') { S.uid = 'moi'; attach(local); setStatus('Mode local : vos votes restent sur cet appareil'); return; }
+  const timer = setTimeout(() => { if (!S.uid) { S.uid = 'moi'; attach(local); setStatus('Hors ligne : vos votes restent sur cet appareil'); } }, 10000);
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) throw new Error('indisponible');
+    const id = await user.id();
+    clearTimeout(timer);
+    if (S.uid === 'moi') return; // déjà passé en local
+    S.uid = id; S.mode = 'shared'; S.user = user;
+    attach({
+      on(col, cb){
+        db.collection(col).onSnapshot(snap => cb(snap.docs.map(d => ({id:d.id, ...d.data()}))),
+          () => setStatus('Lecture impossible pour le moment'));
+      },
+      set:(col,id,v) => db.doc(col+'/'+id).set(v),
+      del:(col,id) => db.doc(col+'/'+id).delete()
+    });
+    setStatus('Votes et avis partagés avec tous');
+  } catch(e) {
+    clearTimeout(timer);
+    if (!S.uid) { S.uid = 'moi'; attach(local); setStatus('Mode local : vos votes restent sur cet appareil'); }
+  }
+}
+async function resolveNames(ids){
+  if (!S.user) return;
+  const miss = [...new Set(ids)].filter(i => !(i in S.names));
+  if (!miss.length) return;
+  try {
+    const ps = await S.user.profiles(miss);
+    miss.forEach(i => S.names[i] = ps?.[i]?.name || '');
+    if (S.dlg) renderDialog();
+  } catch(e) {}
+}
+const nameOf = id => id === S.uid ? 'Vous' : (S.names[id] || 'Un convive');
+async function write(col, id, v){
+  try { await (v === null ? backend.del(col, id) : backend.set(col, id, v)); return true; }
+  catch(e) { setStatus("Enregistrement refusé : vous n'avez peut-être pas le droit de participer"); return false; }
+}
+
+/* ---------- Calculs ---------- */
+function stats(target){
+  const rs = S.reviews.filter(r => r.target === target && r.stars >= 1);
+  const avg = rs.length ? rs.reduce((a,r) => a + r.stars, 0) / rs.length : 0;
+  return {rs, avg, n: rs.length};
+}
+const rateLine = (target, label) => {
+  const {avg, n} = stats(target);
+  return `<span class="rate">${n ? `<span class="stars" aria-label="${avg.toFixed(1)} sur 5">${starTxt(avg)}</span> ${avg.toFixed(1).replace('.',',')} · ${n} avis` : 'Pas encore noté'}
+    <button class="link" data-open="${esc(target)}">${esc(label)}</button></span>`;
+};
+
+/* ---------- Rendu ---------- */
+function renderDays(){
+  $('days').innerHTML = DAYS.map((x,i) => `<button aria-pressed="${i===S.day}" data-day="${i}" class="${i===todayIdx?'today':''}">
+    <b>${x.d.toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}</b>
+    <span>${x.d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span></button>`).join('');
+}
+function renderAllergyChips(){
+  $('allergyChips').innerHTML = Object.entries(ALLERGENS).map(([k,v]) =>
+    `<button class="chip" data-allergy="${k}" aria-pressed="${S.allergies.includes(k)}">${v}</button>`).join('');
+  $('legend').innerHTML = Object.values(ALLERGENS).map(v => `<li>${v}</li>`).join('');
+}
+function renderMenus(){
+  const day = DAYS[S.day];
+  $('dayTitle').textContent = 'Menus du ' + day.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const myChoice = S.choices.find(c => c.id === day.date+'__'+S.uid)?.menu;
+  $('menus').innerHTML = Object.entries(day.menus).map(([key, ids]) => {
+    const o = OPTIONS[key], mid = day.date+'-'+key;
+    const hits = [...new Set(ids.flatMap(id => D[id][1]).filter(a => S.allergies.includes(a)))];
+    const rx = k => S.reactions.filter(r => r.menu === mid && r.kind === k).length;
+    const mine = S.reactions.find(r => r.id === mid+'__'+S.uid)?.kind;
+    const picks = S.choices.filter(c => c.day === day.date && c.menu === key).length;
+    const dishes = ids.map((id, i) => {
+      const [n, al] = D[id], bad = al.some(a => S.allergies.includes(a));
+      return `<li class="dish${bad?' bad':''}"><small>${COURSES[i]}</small>
+        <div class="name"><span>${esc(n)}</span></div>
+        <div class="alls">${al.length ? al.map(a => `<span class="al${S.allergies.includes(a)?' hit':''}">${ALLERGENS[a]}</span>`).join('') : '<span class="al none">Sans allergène majeur</span>'}</div>
+        ${rateLine('dish:'+id, 'Noter et commenter')}</li>`;
+    }).join('');
+    return `<article class="menu${myChoice===key?' mine':''}">
+      <div class="mhead" style="background:${o.color}">${plate(o)}<div><h3>${o.name}</h3><p>${o.tag}</p></div></div>
+      ${hits.length ? `<div class="alert">${ICON.warn}<span>Attention : contient ${hits.map(a=>ALLERGENS[a].toLowerCase()).join(', ')}</span></div>` : ''}
+      <ol class="dishes">${dishes}</ol>
+      <div class="mfoot">
+        <div class="react">
+          <button class="rb" data-react="up" data-menu="${mid}" aria-pressed="${mine==='up'}" aria-label="J'aime (${rx('up')})">${ICON.up}${rx('up')}</button>
+          <button class="rb" data-react="down" data-menu="${mid}" aria-pressed="${mine==='down'}" aria-label="Je n'aime pas (${rx('down')})">${ICON.down}${rx('down')}</button>
+          <button class="rb heart" data-react="heart" data-menu="${mid}" aria-pressed="${mine==='heart'}" aria-label="Coup de cœur (${rx('heart')})">${ICON.heart}${rx('heart')}</button>
+        </div>
+        <button class="pick" data-pick="${key}" aria-pressed="${myChoice===key}">${myChoice===key ? 'Mon choix ✓' : 'Choisir ce menu'}</button>
+        <span class="count">${picks} ${picks>1?'convives ont':'convive a'} choisi ce menu</span>
+      </div></article>`;
+  }).join('');
+  $('daySub').textContent = myChoice ? 'Votre choix : menu ' + OPTIONS[myChoice].name + '. Vous pouvez en changer.' : 'Choisissez votre menu, votez et notez les plats.';
+}
+function renderTeam(){
+  $('team').innerHTML = STAFF.map(p => `<article class="person">
+    <span class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="Photo de ${esc(p.name)}">` : portrait(p)}</span>
+    <h3>${esc(p.name)}</h3><p>${esc(p.role)}</p>
+    ${rateLine('staff:'+p.id, 'Voir les avis')}
+    <button class="pick" data-open="staff:${p.id}">Noter ${esc(p.name)}</button></article>`).join('');
+}
+function render(){
+  renderDays();
+  $('v-menus').hidden = S.view !== 'menus';
+  $('v-equipe').hidden = S.view !== 'equipe';
+  $('days').hidden = S.view !== 'menus';
+  $('allergyBar').hidden = S.view !== 'menus';
+  $('tab-menus').toggleAttribute('aria-current', false); $('tab-equipe').toggleAttribute('aria-current', false);
+  $('tab-'+S.view).setAttribute('aria-current','page');
+  if (S.view === 'menus') renderMenus(); else renderTeam();
+}
+
+/* ---------- Fenêtre d'avis ---------- */
+function targetInfo(t){
+  if (t.startsWith('dish:')) { const [n, al] = D[t.slice(5)]; return {title:n, sub: al.length ? 'Allergènes : ' + al.map(a=>ALLERGENS[a]).join(', ') : 'Sans allergène majeur', label:'Votre note pour ce plat'}; }
+  const p = STAFF.find(x => 'staff:'+x.id === t); return {title:p.name, sub:p.role, label:'Votre note pour ' + p.name};
+}
+function openDialog(t){
+  S.dlg = t;
+  const mine = S.reviews.find(r => r.id === t+'__'+S.uid);
+  S.stars = mine?.stars || 0;
+  $('revText').value = mine?.text || '';
+  $('revMsg').textContent = '';
+  $('ov').classList.add('open');
+  renderDialog();
+  $('dlgClose').focus();
+}
+function closeDialog(){ $('ov').classList.remove('open'); S.dlg = null; }
+function renderDialog(){
+  const t = S.dlg, info = targetInfo(t), {rs, avg, n} = stats(t);
+  $('dlgTitle').textContent = info.title;
+  $('dlgSub').textContent = info.sub;
+  $('formLabel').textContent = info.label;
+  const dist = [5,4,3,2,1].map(s => [s, rs.filter(r => r.stars === s).length]);
+  $('dlgSum').innerHTML = n ? `<b>${avg.toFixed(1).replace('.',',')}</b><div class="bars">${dist.map(([s,c]) =>
+    `<div><span>${s} ★</span><i><span style="width:${c/n*100}%"></span></i><span>${c}</span></div>`).join('')}</div>` : '<span class="msg">Soyez le premier à donner votre avis.</span>';
+  $('pickStars').innerHTML = [1,2,3,4,5].map(s => `<button type="button" role="radio" aria-checked="${S.stars===s}" aria-label="${s} sur 5" data-star="${s}" class="${s<=S.stars?'on':''}">★</button>`).join('');
+  const mine = S.reviews.find(r => r.id === t+'__'+S.uid);
+  $('revDel').hidden = !mine;
+  $('revSave').textContent = mine ? 'Mettre à jour' : 'Publier';
+  const list = S.reviews.filter(r => r.target === t).sort((a,b) => (b.ts||0) - (a.ts||0));
+  resolveNames(list.map(r => r.uid));
+  $('revList').innerHTML = list.length ? list.map(r => `<li><div class="who"><span>${esc(nameOf(r.uid))} <span class="stars">${starTxt(+r.stars||0)}</span></span>
+    <time>${r.ts ? new Date(+r.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : ''}</time></div>
+    ${r.text ? `<p>${esc(r.text)}</p>` : ''}</li>`).join('') : '<li class="empty">Aucun commentaire pour le moment.</li>';
+}
+
+/* ---------- Événements ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.day) { S.day = +b.dataset.day; render(); return; }
+  if (b.dataset.allergy) {
+    const k = b.dataset.allergy;
+    S.allergies = S.allergies.includes(k) ? S.allergies.filter(x => x !== k) : [...S.allergies, k];
+    store('allergies', S.allergies); renderAllergyChips(); render(); return;
+  }
+  if (b.dataset.open) { openDialog(b.dataset.open); return; }
+  if (!S.uid) { setStatus('Connexion en cours, réessayez dans un instant'); return; }
+  if (b.dataset.react) {
+    const id = b.dataset.menu + '__' + S.uid, cur = S.reactions.find(r => r.id === id);
+    write('reactions', id, cur?.kind === b.dataset.react ? null : {menu:b.dataset.menu, kind:b.dataset.react, uid:S.uid, ts:Date.now()});
+    return;
+  }
+  if (b.dataset.pick) {
+    const date = DAYS[S.day].date, id = date + '__' + S.uid, cur = S.choices.find(c => c.id === id);
+    write('choices', id, cur?.menu === b.dataset.pick ? null : {day:date, menu:b.dataset.pick, uid:S.uid, ts:Date.now()});
+    return;
+  }
+  if (b.dataset.star) { S.stars = +b.dataset.star; renderDialog(); return; }
+});
+$('revForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!S.uid) { $('revMsg').textContent = 'Connexion en cours…'; return; }
+  if (!S.stars) { $('revMsg').textContent = 'Choisissez une note de 1 à 5 étoiles.'; return; }
+  const ok = await write('reviews', S.dlg+'__'+S.uid, {target:S.dlg, uid:S.uid, stars:S.stars, text:$('revText').value.trim().slice(0,500), ts:Date.now()});
+  $('revMsg').textContent = ok ? 'Merci pour votre avis !' : "Votre avis n'a pas pu être enregistré.";
+});
+$('revDel').addEventListener('click', async () => {
+  if (await write('reviews', S.dlg+'__'+S.uid, null)) { S.stars = 0; $('revText').value = ''; $('revMsg').textContent = 'Avis supprimé.'; }
+});
+$('dlgClose').addEventListener('click', closeDialog);
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closeDialog(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.dlg) closeDialog();
+  if (!S.dlg && S.view === 'menus' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('textarea,input')) {
+    S.day = Math.max(0, Math.min(DAYS.length-1, S.day + (e.key === 'ArrowRight' ? 1 : -1))); render();
+  }
+});
+function route(){ S.view = location.hash === '#equipe' ? 'equipe' : 'menus'; render(); }
+window.addEventListener('hashchange', route);
+
+renderAllergyChips();
+route();
+{ const d = $('days'), b = d.querySelector('[aria-pressed=true]'); if (b) d.scrollLeft = b.offsetLeft - (d.clientWidth - b.offsetWidth) / 2; }
+connect();
+}
+</script>
+</body>
+</html>
